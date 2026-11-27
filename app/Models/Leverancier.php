@@ -4,9 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['Naam', 'ContactPersoon', 'LeverancierNummer', 'Mobiel', 'IsActief', 'Opmerking'])]
+#[Fillable(['Naam', 'ContactPersoon', 'LeverancierNummer', 'Mobiel', 'ContactId', 'IsActief', 'Opmerking'])]
 class Leverancier extends Model
 {
     protected $table = 'Leverancier';
@@ -27,5 +28,10 @@ class Leverancier extends Model
     public function leveringen(): HasMany
     {
         return $this->hasMany(ProductPerLeverancier::class, 'LeverancierId');
+    }
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(Contact::class, 'ContactId', 'Id');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Leverancier;
 use App\Models\User;
 use Database\Seeders\JaminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -72,5 +73,59 @@ class LeverancierFeatureTest extends TestCase
 
         $response->assertSessionHas('error');
         $response->assertRedirect(route('leverancier.producten', ['leverancier' => 4]));
+    }
+
+    public function test_astra_sweets_supplier_details_can_be_updated(): void
+    {
+        $this->loginUser();
+
+        $supplier = Leverancier::where('Naam', 'Astra Sweets')->firstOrFail();
+
+        $response = $this->put(route('leverancier.update', $supplier), [
+            'Naam' => 'Astra Sweets',
+            'ContactPersoon' => 'Jasper del Monte',
+            'LeverancierNummer' => 'L1029284315',
+            'Mobiel' => '06-39398825',
+            'Straatnaam' => 'Den Dolderlaan',
+            'Huisnummer' => '2',
+            'Postcode' => '1067RC',
+            'Stad' => 'Utrecht',
+        ]);
+
+        $response->assertRedirect(route('leverancier.detail', $supplier));
+        $response->assertSessionHas('success', 'De wijzigingen zijn doorgevoerd');
+        $this->assertDatabaseHas('Leverancier', [
+            'Id' => $supplier->Id,
+            'Mobiel' => '06-39398825',
+        ]);
+        $this->assertDatabaseHas('Contact', [
+            'Id' => $supplier->ContactId,
+            'Straatnaam' => 'Den Dolderlaan',
+        ]);
+    }
+
+    public function test_de_bron_supplier_details_show_technical_failure_and_are_not_changed(): void
+    {
+        $this->loginUser();
+
+        $supplier = Leverancier::where('Naam', 'De Bron')->firstOrFail();
+
+        $response = $this->put(route('leverancier.update', $supplier), [
+            'Naam' => 'De Bron',
+            'ContactPersoon' => 'Remco Veenstra',
+            'LeverancierNummer' => 'L1023857736',
+            'Mobiel' => '06-39398825',
+            'Straatnaam' => 'Leon van Bonstraat',
+            'Huisnummer' => '213',
+            'Postcode' => '145XC',
+            'Stad' => 'Lunteren',
+        ]);
+
+        $response->assertRedirect(route('leverancier.detail', $supplier));
+        $response->assertSessionHas('error');
+        $this->assertDatabaseHas('Leverancier', [
+            'Id' => $supplier->Id,
+            'Mobiel' => '06-34291234',
+        ]);
     }
 }

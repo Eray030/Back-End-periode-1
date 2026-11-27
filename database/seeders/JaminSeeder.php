@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Allergeen;
+use App\Models\Contact;
 use App\Models\Leverancier;
 use App\Models\Magazijn;
 use App\Models\Product;
@@ -17,6 +18,19 @@ class JaminSeeder extends Seeder
      */
     public function run(): void
     {
+        $contacten = [
+            ['Straatnaam' => 'Van Gilslaan', 'Huisnummer' => '34', 'Postcode' => '1045CB', 'Stad' => 'Hilvarenbeek'],
+            ['Straatnaam' => 'Den Dolderpad', 'Huisnummer' => '2', 'Postcode' => '1067RC', 'Stad' => 'Utrecht'],
+            ['Straatnaam' => 'Fredo Raalteweg', 'Huisnummer' => '257', 'Postcode' => '1236OP', 'Stad' => 'Nijmegen'],
+            ['Straatnaam' => 'Bertrand Russellhof', 'Huisnummer' => '21', 'Postcode' => '2034AP', 'Stad' => 'Den Haag'],
+            ['Straatnaam' => 'Leon van Bonstraat', 'Huisnummer' => '213', 'Postcode' => '145XC', 'Stad' => 'Lunteren'],
+            ['Straatnaam' => 'Bea van Lingenlaan', 'Huisnummer' => '234', 'Postcode' => '2197FG', 'Stad' => 'Sint Pancras'],
+        ];
+
+        foreach ($contacten as $contact) {
+            Contact::create($contact);
+        }
+
         $leveranciers = [
             ['Naam' => 'Venco', 'ContactPersoon' => 'Bert van Linge', 'LeverancierNummer' => 'L1029384719', 'Mobiel' => '06-28493827'],
             ['Naam' => 'Astra Sweets', 'ContactPersoon' => 'Jasper del Monte', 'LeverancierNummer' => 'L1029284315', 'Mobiel' => '06-39398734'],
@@ -25,7 +39,8 @@ class JaminSeeder extends Seeder
             ['Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234'],
             ['Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-2345845'],
         ];
-        foreach ($leveranciers as $leverancier) {
+        foreach ($leveranciers as $index => $leverancier) {
+            $leverancier['ContactId'] = $index + 1;
             Leverancier::create($leverancier);
         }
 

@@ -23,6 +23,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/magazijn/{product}/allergenen', [MagazijnController::class, 'allergenenInfo'])->name('magazijn.allergenen');
 
     Route::get('/leveranciers', [LeverancierController::class, 'index'])->name('leverancier.index');
+    Route::get('/leveranciers/{leverancier}/detail', [LeverancierController::class, 'detail'])->name('leverancier.detail');
+    Route::get('/leveranciers/{leverancier}/bewerken', [LeverancierController::class, 'edit'])->name('leverancier.edit');
+    Route::put('/leveranciers/{leverancier}', [LeverancierController::class, 'update'])->name('leverancier.update');
     Route::get('/leveranciers/{leverancier}/producten', [LeverancierController::class, 'producten'])->name('leverancier.producten');
     Route::get('/leveranciers/{leverancier}/producten/{product}/levering', [LeverancierController::class, 'createLeveringForm'])->name('leverancier.producten.levering');
     Route::post('/leveranciers/{leverancier}/producten/{product}/levering', [LeverancierController::class, 'storeLevering'])->name('leverancier.producten.levering.store');
