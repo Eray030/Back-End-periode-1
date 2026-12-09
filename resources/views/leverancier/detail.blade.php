@@ -33,7 +33,7 @@
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Contactpersoon:</dt><dd>{{ $leverancier->ContactPersoon }}</dd></div>
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Leveranciernummer:</dt><dd>{{ $leverancier->LeverancierNummer }}</dd></div>
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Mobiel:</dt><dd>{{ $leverancier->Mobiel }}</dd></div>
-                    <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Straatnaam:</dt><dd>{{ $leverancier->contact?->Straatnaam }}</dd></div>
+                    <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Straat:</dt><dd>{{ $leverancier->contact?->Straat }}</dd></div>
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Huisnummer:</dt><dd>{{ $leverancier->contact?->Huisnummer }}</dd></div>
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Postcode:</dt><dd>{{ $leverancier->contact?->Postcode }}</dd></div>
                     <div class="grid grid-cols-[180px_1fr] gap-3"><dt class="font-medium">Stad:</dt><dd>{{ $leverancier->contact?->Stad }}</dd></div>

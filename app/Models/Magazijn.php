@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['ProductId', 'VerpakkingsEenheidInKilogram', 'AantalAanwezig', 'IsActief', 'Opmerking'])]
+#[Fillable(['ProductId', 'VerpakkingsEenheid', 'AantalAanwezig', 'IsActief', 'Opmerking'])]
 class Magazijn extends Model
 {
     protected $table = 'Magazijn';
@@ -21,7 +21,7 @@ class Magazijn extends Model
     {
         return [
             'IsActief' => 'boolean',
-            'VerpakkingsEenheidInKilogram' => 'decimal:2',
+            'VerpakkingsEenheid' => 'decimal:2',
         ];
     }
 

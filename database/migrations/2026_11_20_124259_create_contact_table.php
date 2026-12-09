@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('Contact', function (Blueprint $table) {
-            $table->id('Id');
-            $table->string('Straatnaam', 150);
-            $table->string('Huisnummer', 20);
-            $table->string('Postcode', 10);
-            $table->string('Stad', 100);
+            $table->increments('Id');
+            $table->string('Straat', 50);
+            $table->string('Huisnummer', 10);
+            $table->string('Postcode', 7);
+            $table->string('Stad', 50);
 
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();

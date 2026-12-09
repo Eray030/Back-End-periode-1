@@ -19,12 +19,12 @@ class JaminSeeder extends Seeder
     public function run(): void
     {
         $contacten = [
-            ['Straatnaam' => 'Van Gilslaan', 'Huisnummer' => '34', 'Postcode' => '1045CB', 'Stad' => 'Hilvarenbeek'],
-            ['Straatnaam' => 'Den Dolderpad', 'Huisnummer' => '2', 'Postcode' => '1067RC', 'Stad' => 'Utrecht'],
-            ['Straatnaam' => 'Fredo Raalteweg', 'Huisnummer' => '257', 'Postcode' => '1236OP', 'Stad' => 'Nijmegen'],
-            ['Straatnaam' => 'Bertrand Russellhof', 'Huisnummer' => '21', 'Postcode' => '2034AP', 'Stad' => 'Den Haag'],
-            ['Straatnaam' => 'Leon van Bonstraat', 'Huisnummer' => '213', 'Postcode' => '145XC', 'Stad' => 'Lunteren'],
-            ['Straatnaam' => 'Bea van Lingenlaan', 'Huisnummer' => '234', 'Postcode' => '2197FG', 'Stad' => 'Sint Pancras'],
+            ['Straat' => 'Van Gilslaan', 'Huisnummer' => '34', 'Postcode' => '1045CB', 'Stad' => 'Hilvarenbeek'],
+            ['Straat' => 'Den Dolderpad', 'Huisnummer' => '2', 'Postcode' => '1067RC', 'Stad' => 'Utrecht'],
+            ['Straat' => 'Fredo Raalteweg', 'Huisnummer' => '257', 'Postcode' => '1236OP', 'Stad' => 'Nijmegen'],
+            ['Straat' => 'Bertrand Russellhof', 'Huisnummer' => '21', 'Postcode' => '2034AP', 'Stad' => 'Den Haag'],
+            ['Straat' => 'Leon van Bonstraat', 'Huisnummer' => '213', 'Postcode' => '145XC', 'Stad' => 'Lunteren'],
+            ['Straat' => 'Bea van Lingenlaan', 'Huisnummer' => '234', 'Postcode' => '2197FG', 'Stad' => 'Sint Pancras'],
         ];
 
         foreach ($contacten as $contact) {
@@ -83,19 +83,19 @@ class JaminSeeder extends Seeder
         }
 
         $magazijn = [
-            ['ProductId' => 1, 'VerpakkingsEenheidInKilogram' => 5, 'AantalAanwezig' => 453],
-            ['ProductId' => 2, 'VerpakkingsEenheidInKilogram' => 2.5, 'AantalAanwezig' => 400],
-            ['ProductId' => 3, 'VerpakkingsEenheidInKilogram' => 5, 'AantalAanwezig' => 1],
-            ['ProductId' => 4, 'VerpakkingsEenheidInKilogram' => 1, 'AantalAanwezig' => 800],
-            ['ProductId' => 5, 'VerpakkingsEenheidInKilogram' => 3, 'AantalAanwezig' => 234],
-            ['ProductId' => 6, 'VerpakkingsEenheidInKilogram' => 2, 'AantalAanwezig' => 345],
-            ['ProductId' => 7, 'VerpakkingsEenheidInKilogram' => 1, 'AantalAanwezig' => 795],
-            ['ProductId' => 8, 'VerpakkingsEenheidInKilogram' => 10, 'AantalAanwezig' => 233],
-            ['ProductId' => 9, 'VerpakkingsEenheidInKilogram' => 2.5, 'AantalAanwezig' => 123],
-            ['ProductId' => 10, 'VerpakkingsEenheidInKilogram' => 3, 'AantalAanwezig' => null],
-            ['ProductId' => 11, 'VerpakkingsEenheidInKilogram' => 2, 'AantalAanwezig' => 367],
-            ['ProductId' => 12, 'VerpakkingsEenheidInKilogram' => 1, 'AantalAanwezig' => 467],
-            ['ProductId' => 13, 'VerpakkingsEenheidInKilogram' => 5, 'AantalAanwezig' => 20],
+            ['ProductId' => 1, 'VerpakkingsEenheid' => 5, 'AantalAanwezig' => 453],
+            ['ProductId' => 2, 'VerpakkingsEenheid' => 2.5, 'AantalAanwezig' => 400],
+            ['ProductId' => 3, 'VerpakkingsEenheid' => 5, 'AantalAanwezig' => 1],
+            ['ProductId' => 4, 'VerpakkingsEenheid' => 1, 'AantalAanwezig' => 800],
+            ['ProductId' => 5, 'VerpakkingsEenheid' => 3, 'AantalAanwezig' => 234],
+            ['ProductId' => 6, 'VerpakkingsEenheid' => 2, 'AantalAanwezig' => 345],
+            ['ProductId' => 7, 'VerpakkingsEenheid' => 1, 'AantalAanwezig' => 795],
+            ['ProductId' => 8, 'VerpakkingsEenheid' => 10, 'AantalAanwezig' => 233],
+            ['ProductId' => 9, 'VerpakkingsEenheid' => 2.5, 'AantalAanwezig' => 123],
+            ['ProductId' => 10, 'VerpakkingsEenheid' => 3, 'AantalAanwezig' => null],
+            ['ProductId' => 11, 'VerpakkingsEenheid' => 2, 'AantalAanwezig' => 367],
+            ['ProductId' => 12, 'VerpakkingsEenheid' => 1, 'AantalAanwezig' => 467],
+            ['ProductId' => 13, 'VerpakkingsEenheid' => 5, 'AantalAanwezig' => 20],
         ];
         foreach ($magazijn as $regel) {
             Magazijn::create($regel);

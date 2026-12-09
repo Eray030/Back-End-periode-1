@@ -30,7 +30,7 @@
                                     <td class="px-4 py-2">{{ $leverancier->Mobiel }}</td>
                                     @if ($leverancier->contact)
                                         <td class="px-4 py-2">{{ $leverancier->contact->Stad }}</td>
-                                        <td class="px-4 py-2">{{ $leverancier->contact->Straatnaam }}</td>
+                                        <td class="px-4 py-2">{{ $leverancier->contact->Straat }}</td>
                                         <td class="px-4 py-2">{{ $leverancier->contact->Huisnummer }}</td>
                                     @else
                                         <td colspan="3" class="px-4 py-2">Er zijn geen adresgegevens bekend</td>

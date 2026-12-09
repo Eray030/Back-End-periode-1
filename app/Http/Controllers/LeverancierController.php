@@ -44,14 +44,14 @@ class LeverancierController extends Controller
     public function update(Request $request, Leverancier $leverancier): RedirectResponse
     {
         $validated = $request->validate([
-            'Naam' => ['required', 'string', 'max:100'],
-            'ContactPersoon' => ['required', 'string', 'max:100'],
-            'LeverancierNummer' => ['required', 'string', 'max:20'],
-            'Mobiel' => ['required', 'string', 'max:15'],
-            'Straatnaam' => ['required', 'string', 'max:150'],
-            'Huisnummer' => ['required', 'string', 'max:20'],
-            'Postcode' => ['required', 'string', 'max:10'],
-            'Stad' => ['required', 'string', 'max:100'],
+            'Naam' => ['required', 'string', 'max:50'],
+            'ContactPersoon' => ['required', 'string', 'max:50'],
+            'LeverancierNummer' => ['required', 'string', 'max:11'],
+            'Mobiel' => ['required', 'string', 'max:12'],
+            'Straat' => ['required', 'string', 'max:50'],
+            'Huisnummer' => ['required', 'string', 'max:10'],
+            'Postcode' => ['required', 'string', 'max:7'],
+            'Stad' => ['required', 'string', 'max:50'],
         ]);
 
         if ($leverancier->Naam === 'De Bron') {
@@ -70,7 +70,7 @@ class LeverancierController extends Controller
             $leverancier->contact()->updateOrCreate(
                 ['Id' => $leverancier->ContactId],
                 [
-                    'Straatnaam' => $validated['Straatnaam'],
+                    'Straat' => $validated['Straat'],
                     'Huisnummer' => $validated['Huisnummer'],
                     'Postcode' => $validated['Postcode'],
                     'Stad' => $validated['Stad'],
@@ -136,7 +136,7 @@ class LeverancierController extends Controller
             ]);
 
             $magazijn = Magazijn::firstOrNew(['ProductId' => $product->Id]);
-            $magazijn->VerpakkingsEenheidInKilogram ??= 1;
+            $magazijn->VerpakkingsEenheid ??= 1;
             $magazijn->AantalAanwezig = ($magazijn->AantalAanwezig ?? 0) + (int) $validated['Aantal'];
             $magazijn->save();
         });

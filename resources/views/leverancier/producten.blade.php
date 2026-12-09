@@ -94,7 +94,7 @@
                                 <tr>
                                     <td class="px-4 py-3">{{ $levering->product->Naam }}</td>
                                     <td class="px-4 py-3 text-center">{{ $levering->product->magazijn?->AantalAanwezig ?? '0' }}</td>
-                                    <td class="px-4 py-3 text-center">{{ $levering->product->magazijn?->VerpakkingsEenheidInKilogram ?? '-' }} kg</td>
+                                    <td class="px-4 py-3 text-center">{{ $levering->product->magazijn?->VerpakkingsEenheid ?? '-' }} kg</td>
                                     <td class="px-4 py-3 text-center">{{ optional($levering->DatumLevering)->format('d-m-Y') ?? '-' }}</td>
                                     <td class="px-4 py-3 text-center">
                                         <a href="{{ route('leverancier.producten.levering', ['leverancier' => $leverancier, 'product' => $levering->product]) }}" title="Nieuwe levering" class="inline-flex items-center justify-center text-xl font-semibold text-gray-700 hover:text-gray-900">

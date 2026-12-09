@@ -24,7 +24,7 @@
                             'ContactPersoon' => ['Contactpersoon', $leverancier->ContactPersoon],
                             'LeverancierNummer' => ['Leveranciernummer', $leverancier->LeverancierNummer],
                             'Mobiel' => ['Mobiel', $leverancier->Mobiel],
-                            'Straatnaam' => ['Straatnaam', $leverancier->contact?->Straatnaam],
+                            'Straat' => ['Straat', $leverancier->contact?->Straat],
                             'Huisnummer' => ['Huisnummer', $leverancier->contact?->Huisnummer],
                             'Postcode' => ['Postcode', $leverancier->contact?->Postcode],
                             'Stad' => ['Stad', $leverancier->contact?->Stad],

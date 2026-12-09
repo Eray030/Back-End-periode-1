@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('Leverancier', function (Blueprint $table) {
-            $table->id('Id');
-            $table->string('Naam', 100);
-            $table->string('ContactPersoon', 100);
-            $table->string('LeverancierNummer', 20)->unique();
-            $table->string('Mobiel', 15);
+            $table->increments('Id');
+            $table->string('Naam', 50);
+            $table->string('ContactPersoon', 50);
+            $table->string('LeverancierNummer', 11)->unique();
+            $table->string('Mobiel', 12);
 
             // Systeemvelden
             $table->boolean('IsActief')->default(true);

@@ -86,7 +86,7 @@ class LeverancierFeatureTest extends TestCase
             'ContactPersoon' => 'Jasper del Monte',
             'LeverancierNummer' => 'L1029284315',
             'Mobiel' => '06-39398825',
-            'Straatnaam' => 'Den Dolderlaan',
+            'Straat' => 'Den Dolderlaan',
             'Huisnummer' => '2',
             'Postcode' => '1067RC',
             'Stad' => 'Utrecht',
@@ -100,7 +100,7 @@ class LeverancierFeatureTest extends TestCase
         ]);
         $this->assertDatabaseHas('Contact', [
             'Id' => $supplier->ContactId,
-            'Straatnaam' => 'Den Dolderlaan',
+            'Straat' => 'Den Dolderlaan',
         ]);
     }
 
@@ -115,7 +115,7 @@ class LeverancierFeatureTest extends TestCase
             'ContactPersoon' => 'Remco Veenstra',
             'LeverancierNummer' => 'L1023857736',
             'Mobiel' => '06-39398825',
-            'Straatnaam' => 'Leon van Bonstraat',
+            'Straat' => 'Leon van Bonstraat',
             'Huisnummer' => '213',
             'Postcode' => '145XC',
             'Stad' => 'Lunteren',
