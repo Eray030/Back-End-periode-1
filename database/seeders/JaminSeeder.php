@@ -37,12 +37,19 @@ class JaminSeeder extends Seeder
             ['Naam' => 'Haribo', 'ContactPersoon' => 'Sven Stalman', 'LeverancierNummer' => 'L1029324748', 'Mobiel' => '06-24383291'],
             ['Naam' => 'Basset', 'ContactPersoon' => 'Joyce Stelterberg', 'LeverancierNummer' => 'L1023845773', 'Mobiel' => '06-48293823'],
             ['Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234'],
-            ['Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-2345845'],
+            ['Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-23458456'],
         ];
         foreach ($leveranciers as $index => $leverancier) {
             $leverancier['ContactId'] = $index + 1;
             Leverancier::create($leverancier);
         }
+        Leverancier::create([
+            'Naam' => 'Hom Ken Food',
+            'ContactPersoon' => 'Hom Ken',
+            'LeverancierNummer' => 'L1029234599',
+            'Mobiel' => '06-23458477',
+            'ContactId' => null,
+        ]);
 
         $allergenen = [
             ['Naam' => 'Gluten', 'Omschrijving' => 'Dit product bevat gluten'],
@@ -69,6 +76,7 @@ class JaminSeeder extends Seeder
             ['Naam' => 'Drop Munten', 'Barcode' => '8719587322345', 'IsActief' => true],
             ['Naam' => 'Kruis Drop', 'Barcode' => '8719587322265', 'IsActief' => true],
             ['Naam' => 'Zoute Ruitjes', 'Barcode' => '8719587323256', 'IsActief' => true],
+            ['Naam' => 'Drop Ninja’s', 'Barcode' => '8719587323277', 'IsActief' => true],
         ];
         foreach ($producten as $product) {
             Product::create($product);
@@ -111,6 +119,7 @@ class JaminSeeder extends Seeder
             ['LeverancierId' => 5, 'ProductId' => 11, 'DatumLevering' => '2024-10-19', 'Aantal' => 60, 'DatumEerstVolgendeLevering' => '2024-10-26'],
             ['LeverancierId' => 5, 'ProductId' => 12, 'DatumLevering' => '2024-10-11', 'Aantal' => 45, 'DatumEerstVolgendeLevering' => null],
             ['LeverancierId' => 5, 'ProductId' => 13, 'DatumLevering' => '2024-10-12', 'Aantal' => 23, 'DatumEerstVolgendeLevering' => null],
+            ['LeverancierId' => 7, 'ProductId' => 14, 'DatumLevering' => '2024-10-14', 'Aantal' => 20, 'DatumEerstVolgendeLevering' => null],
         ];
         foreach ($leveringen as $levering) {
             ProductPerLeverancier::create($levering);
@@ -129,6 +138,7 @@ class JaminSeeder extends Seeder
             ['ProductId' => 13, 'AllergeenId' => 1],
             ['ProductId' => 13, 'AllergeenId' => 4],
             ['ProductId' => 13, 'AllergeenId' => 5],
+            ['ProductId' => 14, 'AllergeenId' => 5],
         ];
         foreach ($productAllergenen as $productAllergeen) {
             ProductPerAllergeen::create($productAllergeen);
