@@ -25,7 +25,7 @@
                                 <tr>
                                     <td class="px-4 py-2">{{ $product->Barcode }}</td>
                                     <td class="px-4 py-2">{{ $product->Naam }}</td>
-                                    <td class="px-4 py-2">{{ $product->magazijn?->VerpakkingsEenheidInKilogram ?? '-' }} kg</td>
+                                    <td class="px-4 py-2">{{ $product->magazijn?->VerpakkingsEenheid ?? '-' }} kg</td>
                                     <td class="px-4 py-2">{{ $product->magazijn?->AantalAanwezig ?? 'Geen voorraad' }}</td>
                                     <td class="px-4 py-2 text-center">
                                         <a href="{{ route('magazijn.allergenen', $product) }}" title="Allergenen Info" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold">&times;</a>

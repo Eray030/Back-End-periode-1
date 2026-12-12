@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ProductPerAllergeen', function (Blueprint $table) {
-            $table->id('Id');
-            $table->unsignedBigInteger('ProductId');
-            $table->unsignedBigInteger('AllergeenId');
+            $table->increments('Id');
+            $table->unsignedInteger('ProductId');
+            $table->unsignedInteger('AllergeenId');
 
             // Systeemvelden
             $table->boolean('IsActief')->default(true);

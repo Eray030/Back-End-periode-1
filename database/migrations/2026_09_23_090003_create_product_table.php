@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('Product', function (Blueprint $table) {
-            $table->id('Id');
-            $table->string('Naam', 100);
-            $table->string('Barcode', 20)->unique();
+            $table->increments('Id');
+            $table->string('Naam', 50);
+            $table->string('Barcode', 13)->unique();
 
             // Systeemvelden
             $table->boolean('IsActief')->default(true);

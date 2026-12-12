@@ -21,6 +21,9 @@
                     <x-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.*')">
                         {{ __('Overzicht Magazijn Jamin') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('allergenen.index')" :active="request()->routeIs('allergenen.*')">
+                        {{ __('Overzicht Allergenen') }}
+                    </x-nav-link>
                     <x-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.*')">
                         {{ __('Wijzigen Leveranciers') }}
                     </x-nav-link>
@@ -84,6 +87,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.*')">
                 {{ __('Overzicht Magazijn Jamin') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('allergenen.index')" :active="request()->routeIs('allergenen.*')">
+                {{ __('Overzicht Allergenen') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.*')">
                 {{ __('Wijzigen Leveranciers') }}

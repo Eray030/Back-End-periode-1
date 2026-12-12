@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('leverancier', function (Blueprint $table) {
-            $table->unsignedBigInteger('ContactId')->nullable()->after('Mobiel');
+            $table->unsignedInteger('ContactId')->nullable()->after('Mobiel');
             $table->foreign('ContactId')->references('Id')->on('Contact')->nullOnDelete();
         });
     }

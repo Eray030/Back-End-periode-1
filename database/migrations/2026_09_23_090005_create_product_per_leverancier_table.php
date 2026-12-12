@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ProductPerLeverancier', function (Blueprint $table) {
-            $table->id('Id');
-            $table->unsignedBigInteger('LeverancierId');
-            $table->unsignedBigInteger('ProductId');
+            $table->increments('Id');
+            $table->unsignedInteger('LeverancierId');
+            $table->unsignedInteger('ProductId');
             $table->date('DatumLevering');
             $table->unsignedInteger('Aantal');
             $table->date('DatumEerstVolgendeLevering')->nullable();

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['Straatnaam', 'Huisnummer', 'Postcode', 'Stad', 'IsActief', 'Opmerking'])]
+#[Fillable(['Straat', 'Huisnummer', 'Postcode', 'Stad', 'IsActief', 'Opmerking'])]
 class Contact extends Model
 {
     protected $table = 'Contact';
