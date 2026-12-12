@@ -16,11 +16,7 @@ class LeverancierController extends Controller
     public function index(): View
     {
         $leveranciers = Leverancier::query()
-            ->withCount(['leveringen as aantalProducten' => function ($query): void {
-                $query->select(DB::raw('COUNT(DISTINCT ProductId)'));
-            }])
-            ->orderByDesc('aantalProducten')
-            ->orderBy('Id')
+            ->orderBy('ContactPersoon')
             ->paginate(4)
             ->withQueryString();
 
@@ -91,8 +87,8 @@ class LeverancierController extends Controller
             ->map(function ($groep) {
                 return $groep->sortByDesc('DatumLevering')->first();
             })
-            ->sortByDesc(function ($levering) {
-                return $levering?->product?->magazijn?->AantalAanwezig ?? 0;
+            ->sortBy(function ($levering) {
+                return mb_strtolower($levering?->product?->Naam ?? '');
             })
             ->values();
 

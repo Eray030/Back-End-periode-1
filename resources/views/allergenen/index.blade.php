@@ -9,18 +9,16 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <form method="GET" action="{{ route('allergenen.index') }}" class="mb-6 flex flex-wrap items-end gap-3">
-                        <div>
-                            <label for="allergeen_id" class="mb-1 block text-sm font-medium text-gray-700">Allergeen</label>
-                            <select id="allergeen_id" name="allergeen_id" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                <option value="">Alle allergenen</option>
-                                @foreach ($allergenen as $allergeen)
-                                    <option value="{{ $allergeen->Id }}" @selected((string) $selectedAllergenId === (string) $allergeen->Id)>
-                                        {{ $allergeen->Naam }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                    <form method="GET" action="{{ route('allergenen.index') }}" class="mb-6 flex flex-wrap items-center gap-3">
+                        <label for="allergeen_id" class="text-sm font-medium text-gray-700">Allergeen</label>
+                        <select id="allergeen_id" name="allergeen_id" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <option value="">Alle allergenen</option>
+                            @foreach ($allergenen as $allergeen)
+                                <option value="{{ $allergeen->Id }}" @selected((string) $selectedAllergenId === (string) $allergeen->Id)>
+                                    {{ $allergeen->Naam }}
+                                </option>
+                            @endforeach
+                        </select>
                         <button type="submit" class="inline-flex h-10 items-center rounded-md bg-gray-800 px-4 text-xs font-semibold uppercase tracking-widest text-white hover:bg-gray-700">
                             Maak selectie
                         </button>

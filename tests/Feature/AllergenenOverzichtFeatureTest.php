@@ -19,7 +19,7 @@ class AllergenenOverzichtFeatureTest extends TestCase
         $this->actingAs(User::factory()->create());
     }
 
-    public function test_overview_lists_allergen_products_in_name_order_with_four_rows_per_page(): void
+    public function test_overview_lists_allergen_products_in_product_id_order_with_four_rows_per_page(): void
     {
         $response = $this->get(route('allergenen.index'));
 
@@ -32,11 +32,39 @@ class AllergenenOverzichtFeatureTest extends TestCase
         $this->assertSame(4, $productAllergenen->count());
         $this->assertSame(13, $productAllergenen->total());
         $this->assertSame(
-            ['Drop Ninja’s', 'Honingdrop', 'Kruis Drop', 'Mintnopjes'],
+            ['Mintnopjes', 'Mintnopjes', 'Mintnopjes', 'Honingdrop'],
             $productAllergenen->getCollection()
                 ->map(fn ($productAllergeen) => $productAllergeen->product_name)
                 ->all(),
         );
+
+        $allProductNames = [];
+        foreach (range(1, 4) as $page) {
+            $pageResponse = $this->get(route('allergenen.index', ['page' => $page]));
+            $pageResponse->assertOk();
+            array_push(
+                $allProductNames,
+                ...$pageResponse->viewData('productAllergenen')->getCollection()
+                    ->map(fn ($productAllergeen) => $productAllergeen->product_name)
+                    ->all(),
+            );
+        }
+
+        $this->assertSame([
+            'Mintnopjes',
+            'Mintnopjes',
+            'Mintnopjes',
+            'Honingdrop',
+            'Turtles',
+            'Zoute Rijen',
+            'Zoute Rijen',
+            'Winegums',
+            'Kruis Drop',
+            'Zoute Ruitjes',
+            'Zoute Ruitjes',
+            'Zoute Ruitjes',
+            'Drop Ninja’s',
+        ], $allProductNames);
     }
 
     public function test_selecting_lactose_shows_only_products_with_lactose(): void

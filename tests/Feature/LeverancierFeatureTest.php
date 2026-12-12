@@ -24,15 +24,30 @@ class LeverancierFeatureTest extends TestCase
         $this->actingAs(User::factory()->create());
     }
 
-    public function test_supplier_overview_lists_suppliers_by_number_of_products(): void
+    public function test_supplier_overview_lists_contact_persons_alphabetically(): void
     {
         $this->loginUser();
 
         $response = $this->get(route('leverancier.index'));
 
         $response->assertOk();
-        $response->assertSeeText('Venco');
-        $response->assertSeeText('Astra Sweets');
+        $this->assertSame(
+            ['Bert van Linge', 'Hom Ken', 'Jasper del Monte', 'Johan Nooij'],
+            $response->viewData('leveranciers')->getCollection()->pluck('ContactPersoon')->all(),
+        );
+    }
+
+    public function test_supplier_products_are_listed_alphabetically(): void
+    {
+        $this->loginUser();
+
+        $response = $this->get(route('leverancier.producten', ['leverancier' => 1]));
+
+        $response->assertOk();
+        $this->assertSame(
+            ['Honingdrop', 'Mintnopjes', 'Schoolkrijt'],
+            $response->viewData('producten')->map(fn ($levering) => $levering->product->Naam)->all(),
+        );
     }
 
     public function test_supplier_detail_page_shows_empty_state_when_no_products_have_been_delivered(): void

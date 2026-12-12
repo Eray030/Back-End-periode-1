@@ -21,7 +21,7 @@ BEGIN
     LEFT JOIN Magazijn ON Magazijn.ProductId = Product.Id
     WHERE ProductPerAllergeen.IsActief = 1
       AND (p_allergeen_id IS NULL OR ProductPerAllergeen.AllergeenId = p_allergeen_id)
-    ORDER BY Product.Naam, ProductPerAllergeen.Id
+    ORDER BY Product.Id, ProductPerAllergeen.Id
     LIMIT p_limit OFFSET p_offset;
 END$$
 
